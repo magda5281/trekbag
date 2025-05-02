@@ -24,7 +24,7 @@ export default function ItemList({
   const [sortBy, setSortBy] = useState('default');
 
   const sortedItems = useMemo(() => {
-    [...items].sort((a, b) => {
+    return [...items].sort((a, b) => {
       if (sortBy === 'packed') {
         return b.packed - a.packed;
       }
@@ -34,7 +34,7 @@ export default function ItemList({
       return;
     });
   }, [items, sortBy]);
-
+  console.log(sortedItems);
   return (
     <ul className='item-list'>
       {items.length === 0 && <EmptyView />}
