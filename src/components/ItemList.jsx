@@ -12,7 +12,7 @@ function Item({ item }) {
   return (
     <li className='item'>
       <label htmlFor={item.id}>
-        <input id={item.id} type='checkbox' />
+        <input checked={item.packed} id={item.id} type='checkbox' />
         {item.name}
       </label>
       <button>❌</button>

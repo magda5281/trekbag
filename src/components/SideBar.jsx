@@ -1,11 +1,22 @@
 import AddItemForm from './AddItemForm';
 import ButtonGroup from './ButtonGroup';
 
-export default function SideBar({ setItems }) {
+export default function SideBar({
+  handleAddItem,
+  handleRemoveAllItems,
+  handleResetToInitial,
+  handleMarkAllAsComplete,
+  handleMarkAllAsIncomplete,
+}) {
   return (
     <div className='sidebar'>
-      <AddItemForm setItems={setItems} />
-      <ButtonGroup />
+      <AddItemForm onAddItem={handleAddItem} />
+      <ButtonGroup
+        onRemoveAllItems={handleRemoveAllItems}
+        onResetToInitial={handleResetToInitial}
+        onMarkAllAsComplete={handleMarkAllAsComplete}
+        onMarkAllAsIncomplete={handleMarkAllAsIncomplete}
+      />
     </div>
   );
 }
