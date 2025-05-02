@@ -4,8 +4,6 @@ import Footer from './Footer';
 import Header from './Header';
 import ItemList from './ItemList';
 import SideBar from './SideBar';
-import Logo from './Logo';
-import Counter from './Counter';
 import { initialItems } from '../lib/constants';
 
 function App() {
@@ -62,13 +60,10 @@ function App() {
     <>
       <BackgroundHeading />
       <main>
-        <Header>
-          <Logo />
-          <Counter
-            numberOfItemsPacked={items.filter((item) => item.packed).length}
-            totalNumberOfItems={items.length}
-          />
-        </Header>
+        <Header
+          numberOfItemsPacked={items.filter((item) => item.packed).length}
+          totalNumberOfItems={items.length}
+        />
         <ItemList
           items={items}
           handleDeleteItem={handleDeleteItem}
