@@ -8,8 +8,7 @@ import { initialItems } from '../lib/constants';
 
 function App() {
   const [items, setItems] = useState(initialItems);
-  console.log('App component rendered');
-  console.log('items', items);
+
   const handleAddItem = (newItemText) => {
     const newItem = {
       id: new Date().getTime(),
@@ -18,7 +17,10 @@ function App() {
     };
     setItems((prevItems) => [...prevItems, newItem]);
   };
-
+  const handleDeleteItem = (itemId) => {
+    const newItems = items.filter((item) => item.id !== itemId);
+    setItems(newItems);
+  };
   const handleRemoveAllItems = () => {
     setItems([]);
   };
@@ -39,12 +41,13 @@ function App() {
     });
     setItems(newItems);
   };
+
   return (
     <>
       <BackgroundHeading />
       <main>
         <Header />
-        <ItemList items={items} />
+        <ItemList items={items} handleDeleteItem={handleDeleteItem} />
         <SideBar
           items={items}
           handleAddItem={handleAddItem}
