@@ -1,6 +1,5 @@
-import { useContext } from 'react';
-import { ItemsContext } from '../contexts/ItemsContextProvider';
 import Button from './Button';
+import { useItemsContext } from '../lib/hooks';
 
 export default function ButtonGroup() {
   const {
@@ -8,7 +7,7 @@ export default function ButtonGroup() {
     handleMarkAllAsIncomplete,
     handleRemoveAllItems,
     handleResetToInitial,
-  } = useContext(ItemsContext);
+  } = useItemsContext();
   return (
     <section className='button-group'>
       <Button onClick={handleMarkAllAsComplete} buttonType='secondary'>

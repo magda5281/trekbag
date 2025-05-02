@@ -1,7 +1,7 @@
-import { useContext } from 'react';
-import { ItemsContext } from '../contexts/ItemsContextProvider';
+import { useItemsContext } from '../lib/hooks';
+
 export default function Counter() {
-  const { items } = useContext(ItemsContext);
+  const { items } = useItemsContext();
   const totalNumberOfItems = items.length;
   const numberOfItemsPacked = items.filter((item) => !item.packed).length;
   return (

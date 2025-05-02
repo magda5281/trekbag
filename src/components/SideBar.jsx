@@ -1,10 +1,10 @@
-import { useContext } from 'react';
 import AddItemForm from './AddItemForm';
 import ButtonGroup from './ButtonGroup';
-import { ItemsContext } from '../contexts/ItemsContextProvider';
+
+import { useItemsContext } from '../lib/hooks';
 
 export default function SideBar() {
-  const { onAddItem } = useContext(ItemsContext);
+  const { onAddItem } = useItemsContext();
   return (
     <div className='sidebar'>
       <AddItemForm onAddItem={onAddItem} />
