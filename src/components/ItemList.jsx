@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import EmptyView from './EmptyView';
 import Select from 'react-select';
+import { ItemsContext } from '../contexts/ItemsContextProvider';
 
 const sortingOptions = [
   {
@@ -16,13 +17,10 @@ const sortingOptions = [
     value: 'unpacked',
   },
 ];
-export default function ItemList({
-  items,
-  handleDeleteItem,
-  handleToggleItem,
-}) {
+export default function ItemList() {
   const [sortBy, setSortBy] = useState('default');
-
+  const { items, handleDeleteItem, handleToggleItem } =
+    useContext(ItemsContext);
   const sortedItems = useMemo(() => {
     return [...items].sort((a, b) => {
       if (sortBy === 'packed') {
@@ -34,7 +32,7 @@ export default function ItemList({
       return;
     });
   }, [items, sortBy]);
-  console.log(sortedItems);
+
   return (
     <ul className='item-list'>
       {items.length === 0 && <EmptyView />}

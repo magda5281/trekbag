@@ -1,22 +1,14 @@
+import { useContext } from 'react';
 import AddItemForm from './AddItemForm';
 import ButtonGroup from './ButtonGroup';
+import { ItemsContext } from '../contexts/ItemsContextProvider';
 
-export default function SideBar({
-  handleAddItem,
-  handleRemoveAllItems,
-  handleResetToInitial,
-  handleMarkAllAsComplete,
-  handleMarkAllAsIncomplete,
-}) {
+export default function SideBar() {
+  const { onAddItem } = useContext(ItemsContext);
   return (
     <div className='sidebar'>
-      <AddItemForm onAddItem={handleAddItem} />
-      <ButtonGroup
-        onRemoveAllItems={handleRemoveAllItems}
-        onResetToInitial={handleResetToInitial}
-        onMarkAllAsComplete={handleMarkAllAsComplete}
-        onMarkAllAsIncomplete={handleMarkAllAsIncomplete}
-      />
+      <AddItemForm onAddItem={onAddItem} />
+      <ButtonGroup />
     </div>
   );
 }
