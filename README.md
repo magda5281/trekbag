@@ -40,7 +40,7 @@
 ## Tech Stack
 
 - **App Framework**: [Vite](https://vitejs.dev/) + [React](https://reactjs.org/)
-- **State Management**: [Zustand](https://github.com/pmndrs/zustand) (with `persist`)
+- **State Management**: [Zustand](https://zustand.docs.pmnd.rs/getting-started/introduction) (with `persist`)
 - **UI**: Functional components with props & `children` composition
 - **Sorting**: [react-select](https://react-select.com)
 - **Deployment**: Vercel
